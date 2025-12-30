@@ -1,0 +1,33 @@
+# Fly.io Configuration
+app = "livinchat"
+primary_region = "lax"
+
+[build]
+  image = "livinchat:latest"
+
+[env]
+  DATABASE_URL = ""
+  RUST_LOG = "info"
+
+[[services]]
+  internal_port = 3001
+  protocol = "tcp"
+
+  [services.concurrency]
+    hard_limit = 100
+    soft_limit = 50
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [services.tcp_checks]
+    enabled = true
+    grace_period = "10s"
+    interval = "15s"
+    timeout = "10s"

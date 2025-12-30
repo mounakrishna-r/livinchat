@@ -1,0 +1,45 @@
+steps:
+  # Build backend
+  - name: 'gcr.io/cloud-builders/docker'
+    args: 
+      - 'build'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/livinchat-backend:latest'
+      - '-f'
+      - 'Dockerfile.backend'
+      - '.'
+
+  # Push backend
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/livinchat-backend:latest']
+
+  # Build frontend
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/livinchat-frontend:latest'
+      - '-f'
+      - 'Dockerfile.frontend'
+      - '.'
+
+  # Push frontend
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/livinchat-frontend:latest']
+
+  # Deploy to Cloud Run (backend)
+  - name: 'gcr.io/cloud-builders/gke-deploy'
+    args:
+      - run
+      - '-f'
+      - 'k8s/'
+      - '-l'
+      - lax
+      - '-i'
+      - 'gcr.io/$PROJECT_ID/livinchat-backend:latest'
+      - '-o'
+      - '/workspace/output'
+
+images:
+  - 'gcr.io/$PROJECT_ID/livinchat-backend:latest'
+  - 'gcr.io/$PROJECT_ID/livinchat-frontend:latest'

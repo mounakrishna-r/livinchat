@@ -1,0 +1,12 @@
+.env.local
+node_modules/
+dist/
+.DS_Store
+
+# Rust
+backend/target/
+backend/Cargo.lock
+
+# Logs
+*.log
+/tmp/
