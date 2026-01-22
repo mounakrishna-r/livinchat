@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import { nanoid } from 'nanoid'
   import type { TypingState, ChatMessage, User } from '../types'
   import TypingIndicator from './TypingIndicator.svelte'
@@ -110,10 +111,10 @@
 </script>
 
 <div class="h-screen flex flex-col bg-white">
-  {/* Header */}
+  <!-- Header -->
   <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between bg-white shadow-sm">
     <div class="flex items-center gap-3">
-      <div class="w-3 h-3 {connected ? 'bg-green-500' : 'bg-red-500'} rounded-full animate-pulse"></div>
+      <div class={`w-3 h-3 ${connected ? 'bg-green-500' : 'bg-red-500'} rounded-full animate-pulse`}></div>
       <div>
         <h1 class="font-bold text-lg text-gray-900">LivinChat</h1>
         <p class="text-xs text-gray-500">Room: <span class="font-mono font-semibold">{roomId}</span></p>
@@ -130,23 +131,19 @@
     </div>
   </div>
   
-  {/* Messages */}
+  <!-- Messages -->
   <MessageList {messages} currentUserId={userId} />
   
-  {/* Typing Indicator */}
+  <!-- Typing Indicator -->
   {#if otherUserTyping}
     <div class="px-4 pt-2">
       <TypingIndicator typing={otherUserTyping} />
     </div>
   {/if}
   
-  {/* Input */}
+  <!-- Input -->
   <MessageInput 
     on:typing={handleTyping}
     on:send={handleSendMessage}
   />
 </div>
-
-<script>
-  import { onMount } from 'svelte'
-</script>

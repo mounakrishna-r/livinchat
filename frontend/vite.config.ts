@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite'
-import sveltePlugin from '@sveltejs/vite-plugin-svelte'
+import { svelte as sveltePlugin } from '@sveltejs/vite-plugin-svelte'
 
 export default defineConfig({
   plugins: [sveltePlugin()],
@@ -14,6 +14,6 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
-    minify: 'terser',
+    minify: 'esbuild',
   }
 })

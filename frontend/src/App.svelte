@@ -36,5 +36,5 @@
     username = e.detail.username
   }} />
 {:else if activeRoom && userId && username}
-  <ChatRoom {roomId: activeRoom} {userId} {username} />
+  <ChatRoom roomId={activeRoom} userId={userId} username={username} />
 {/if}

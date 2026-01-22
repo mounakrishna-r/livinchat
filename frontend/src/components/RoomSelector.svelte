@@ -65,9 +65,10 @@
     {#if !currentRoom}
       <div class="space-y-6">
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+          <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
           <input
             type="text"
+            id="username"
             bind:value={username}
             placeholder="Enter your name"
             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
