@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host --port 4173",
-    "start": "npm run preview -- --port $PORT",
+    "start": "serve -s dist -l ${PORT:-8080}",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
@@ -25,6 +25,7 @@
     "vite": "^5.0.0"
   },
   "dependencies": {
-    "lucide-svelte": "^0.366.0"
+    "lucide-svelte": "^0.366.0",
+    "serve": "^14.2.3"
   }
 }
