@@ -1,0 +1,7 @@
+target
+.git
+.gitignore
+.env
+.env.*
+Cargo.lock
+node_modules

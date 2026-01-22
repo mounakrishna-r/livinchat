@@ -10,6 +10,7 @@ use std::collections::HashMap;
 use tokio::sync::RwLock;
 use tower_http::cors::CorsLayer;
 use nanoid::nanoid;
+use tokio::sync::mpsc::UnboundedSender;
 
 mod models;
 mod ws;
@@ -17,6 +18,7 @@ mod ws;
 use models::*;
 
 pub type RoomMap = Arc<RwLock<HashMap<String, RoomState>>>;
+pub type PeerMap = Arc<RwLock<HashMap<String, Vec<UnboundedSender<axum::extract::ws::Message>>>>>;
 
 #[derive(Clone, Debug)]
 pub struct RoomState {
@@ -34,6 +36,7 @@ pub struct UserSession {
 #[derive(Clone)]
 pub struct AppState {
     pub rooms: RoomMap,
+    pub peers: PeerMap,
 }
 
 #[tokio::main]
@@ -45,6 +48,7 @@ async fn main() {
 
     let state = AppState {
         rooms: Arc::new(RwLock::new(HashMap::new())),
+        peers: Arc::new(RwLock::new(HashMap::new())),
     };
 
     // Build router
