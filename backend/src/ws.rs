@@ -1,6 +1,6 @@
 use axum::extract::ws::{Message, WebSocket};
 use chrono::Utc;
-use futures::stream::StreamExt;
+use futures::{sink::SinkExt, stream::StreamExt};
 use tracing;
 
 use crate::{AppState, models::WebSocketMessage};

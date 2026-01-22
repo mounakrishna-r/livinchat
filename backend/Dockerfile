@@ -1,5 +1,5 @@
 # Multi-stage build for the Rust backend
-FROM rust:1.75-slim AS builder
+FROM rust:latest AS builder
 WORKDIR /app
 
 # Install build dependencies
