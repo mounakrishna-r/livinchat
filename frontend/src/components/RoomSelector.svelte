@@ -18,7 +18,7 @@
     }
     isCreating = true
     try {
-      const serverUrl = import.meta.env.VITE_SERVER_URL || 'https://livinchat-backend-608089659631.australia-southeast1.run.app'
+      const serverUrl = import.meta.env.VITE_SERVER_URL || 'https://backend-281650754406.australia-southeast1.run.app'
       const response = await fetch(`${serverUrl}/api/rooms`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
@@ -51,7 +51,7 @@
     }
     
     try {
-      const serverUrl = import.meta.env.VITE_SERVER_URL || 'https://livinchat-backend-608089659631.australia-southeast1.run.app'
+      const serverUrl = import.meta.env.VITE_SERVER_URL || 'https://backend-281650754406.australia-southeast1.run.app'
       const response = await fetch(`${serverUrl}/api/rooms/${roomId}`)
       const data = await response.json()
       

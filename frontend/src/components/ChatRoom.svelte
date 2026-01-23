@@ -17,7 +17,7 @@
   let connected = false
   
   async function connectToRoom() {
-    const serverUrl = import.meta.env.VITE_SERVER_URL || 'https://livinchat-backend-608089659631.australia-southeast1.run.app'
+    const serverUrl = import.meta.env.VITE_SERVER_URL || 'https://backend-281650754406.australia-southeast1.run.app'
     const wsUrl = `${serverUrl.replace('http', 'ws')}/ws/${roomId}/${userId}`
     
     ws = new WebSocket(wsUrl)
