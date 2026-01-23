@@ -44,7 +44,7 @@ async fn main() {
     dotenv::dotenv().ok();
     tracing_subscriber::fmt::init();
 
-    let port = std::env::var("PORT").unwrap_or_else(|_| "3001".to_string());
+    let port = std::env::var("PORT").unwrap_or_else(|_| "8080".to_string());
 
     let state = AppState {
         rooms: Arc::new(RwLock::new(HashMap::new())),

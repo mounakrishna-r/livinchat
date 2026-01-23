@@ -110,24 +110,34 @@
   })
 </script>
 
-<div class="h-screen flex flex-col bg-white">
+<div class="h-screen flex flex-col bg-gradient-to-br from-slate-50 to-blue-50">
   <!-- Header -->
-  <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between bg-white shadow-sm">
-    <div class="flex items-center gap-3">
-      <div class={`w-3 h-3 ${connected ? 'bg-green-500' : 'bg-red-500'} rounded-full animate-pulse`}></div>
-      <div>
-        <h1 class="font-bold text-lg text-gray-900">LivinChat</h1>
-        <p class="text-xs text-gray-500">Room: <span class="font-mono font-semibold">{roomId}</span></p>
+  <div class="px-6 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg">
+    <div class="flex items-center justify-between max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+          <span class="text-xl">💬</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg">LivinChat</h1>
+          <div class="flex items-center gap-2 text-xs text-white/80">
+            <div class={`w-2 h-2 ${connected ? 'bg-green-400' : 'bg-red-400'} rounded-full ${connected ? 'animate-pulse' : ''}`}></div>
+            <span class="font-mono font-medium">{roomId}</span>
+          </div>
+        </div>
       </div>
-    </div>
-    
-    <div class="text-right">
-      <p class="font-medium text-gray-900">{username}</p>
-      {#if otherUser}
-        <p class="text-sm text-gray-600">{otherUser.username} {otherUser.online ? '🟢' : '🔴'}</p>
-      {:else}
-        <p class="text-sm text-gray-400">Waiting for other user...</p>
-      {/if}
+      
+      <div class="text-right">
+        <p class="font-semibold text-sm">{username}</p>
+        {#if otherUser}
+          <div class="flex items-center justify-end gap-1.5 text-xs text-white/90">
+            <span>{otherUser.username}</span>
+            <span>{otherUser.online ? '🟢' : '⚫'}</span>
+          </div>
+        {:else}
+          <p class="text-xs text-white/70">Waiting for friend...</p>
+        {/if}
+      </div>
     </div>
   </div>
   
@@ -136,9 +146,7 @@
   
   <!-- Typing Indicator -->
   {#if otherUserTyping}
-    <div class="px-4 pt-2">
-      <TypingIndicator typing={otherUserTyping} />
-    </div>
+    <TypingIndicator typing={otherUserTyping} />
   {/if}
   
   <!-- Input -->

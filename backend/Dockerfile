@@ -24,8 +24,7 @@ RUN useradd -m appuser \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /app/target/release/livinchat-server /app/server
-ENV PORT=3001
 ENV RUST_LOG=info
-EXPOSE 3001
+EXPOSE 8080
 USER appuser
 CMD ["/app/server"]
